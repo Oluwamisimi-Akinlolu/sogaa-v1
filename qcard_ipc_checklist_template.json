@@ -1,0 +1,49 @@
+{
+  "schema_id": "SOGAA-v1.0-QCARD-IPC-Template",
+  "aligned_framework": "FDA Oncology Center of Excellence - Oncology QCARD Initial Proposal Characterization (IPC)",
+  "metadata": {
+    "study_or_blueprint_name": "SOGAA v1.0 Colorectal Cancer County SDOH Validation Study",
+    "author": "Akinlolu Oluwamisimi",
+    "assessment_date_utc": "YYYY-MM-DD",
+    "architecture_version": "1.0.0"
+  },
+  "qcard_ipc_domains": {
+    "1_data_provenance_and_lineage": {
+      "primary_oncology_source": "NCI SEER 21 Research Database (April 2026 Release)",
+      "linked_sdoh_sources": [
+        "CDC PLACES County Data (2025 Release)",
+        "CDC/ATSDR SVI County Data (2022 ACS)",
+        "NCI SEER County Attributes"
+      ],
+      "join_mechanism": "Deterministic 5-digit County FIPS with 2020 Census crosswalk reconciliation",
+      "raw_to_analytic_traceability": "Automated via sogaa_v1_governance_contract.yaml and hashed execution logs"
+    },
+    "2_data_temporality": {
+      "observation_window": "2015-2023",
+      "known_temporal_anomalies": "2020 diagnosis year flagged and excluded from trend/forecast baselines per NCI COVID-19 guidance",
+      "cross_source_alignment": "Incidence attributes linked to diagnosis year; SDOH release vintage logged in source_manifest.yaml"
+    },
+    "3_population_external_validity": {
+      "geographic_scope": "SEER 21 catchment counties (excludes Massachusetts starting Nov 2024 submission)",
+      "rural_urban_representation_audited": true,
+      "subgroup_stratification": [
+        "Rural vs. Urban (RUCC)",
+        "SEER Recommended Race/Origin Recode",
+        "SVI Quartile"
+      ]
+    },
+    "4_covariate_completeness_and_suppression": {
+      "seer_privacy_suppression_threshold": 16,
+      "places_population_threshold": 50,
+      "svi_missing_sentinel_recoded": true,
+      "suppression_vs_missing_distinguished": true
+    },
+    "5_auditing_plan_and_fitness_verdict": {
+      "blocking_gates_total": 5,
+      "blocking_gates_passed": null,
+      "warning_gates_logged": null,
+      "rural_attrition_pct": null,
+      "overall_fitness_determination": "PENDING_EXECUTION"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Never commit raw NCI SEER exports or local virtual environments
+data/raw/
+data/processed/
+*.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store

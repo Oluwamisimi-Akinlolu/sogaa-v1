@@ -1,0 +1,61 @@
+# sogaa_v1_governance_contract.yaml
+architecture_id: "SOGAA-v1.0"
+contract_version: "1.0.0"
+alignment_standards:
+  - "FDA-OCE-Oncology-QCARD-IPC"
+  - "NCI-CRDC-FAIR-Principles"
+  - "Kahn-DQ-Conformance-Completeness-Plausibility"
+
+sources:
+  oncology_surveillance:
+    provider: "NCI SEER Program"
+    release: "April 2026 (SEER 21 - excludes MA)"
+    join_key: "county_fips_5"
+    mandatory_temporal_guardrails:
+      exclude_trend_years: [2020]
+      date_format_standard: "YYYYMMDD_left_to_right"
+  sdoh_local_health:
+    provider: "CDC PLACES (2025 Release)"
+    measures: ["COLON_SCREEN", "MAMMOUSE", "ACCESS2", "FOODINSECU", "HOUSINSECU", "LACKTRPT"]
+    min_adult_population_threshold: 50
+  vulnerability_index:
+    provider: "CDC/ATSDR SVI (2022 ACS)"
+    themes: ["RPL_THEME1", "RPL_THEME2", "RPL_THEME3", "RPL_THEME4", "RPL_THEMES"]
+    sentinel_missing_code: -999.0
+
+quality_gates:
+  - id: "DQ-CONF-01"
+    kahn_category: "Conformance"
+    qcard_domain: "Provenance & Structural Integrity"
+    rule: "All county_fips_5 values must be 5-character zero-padded strings matching the 2020 Census FIPS master crosswalk."
+    severity: "BLOCKING"
+  - id: "DQ-CONF-02"
+    kahn_category: "Conformance"
+    qcard_domain: "Data Standardization"
+    rule: "CDC SVI sentinel values (-999) must be recoded to explicit NaN prior to percentile aggregation or composite indexing."
+    severity: "BLOCKING"
+  - id: "DQ-CONF-03"
+    kahn_category: "Conformance"
+    qcard_domain: "Covariate Harmonization"
+    rule: "SEER Race and Origin categories must use mutually exclusive recommended SEER recodes with zero duplicate county-year-stage keys."
+    severity: "BLOCKING"
+  - id: "DQ-COMP-01"
+    kahn_category: "Completeness"
+    qcard_domain: "Covariate Completeness"
+    rule: "Flag counties where SEER case count is privacy-suppressed (<16 cases) distinctly from structural nulls."
+    severity: "WARNING_LOGGED"
+  - id: "DQ-COMP-02"
+    kahn_category: "Completeness"
+    qcard_domain: "External Validity & Representativeness"
+    rule: "Log post-join county retention rate stratified by RUCC rural vs. urban status; alert if rural attrition exceeds 15%."
+    severity: "WARNING_LOGGED"
+  - id: "DQ-PLAU-01"
+    kahn_category: "Plausibility"
+    qcard_domain: "Data Temporality"
+    rule: "Verify late_stage_share is bounded within [0.0, 1.0] and exclude diagnosis year 2020 from longitudinal trend and forecast training."
+    severity: "BLOCKING"
+  - id: "DQ-PLAU-02"
+    kahn_category: "Plausibility"
+    qcard_domain: "Epidemiological Validity"
+    rule: "Verify CDC PLACES screening percentages are bounded within [0.0, 100.0] and Low_Confidence_Limit <= Data_Value <= High_Confidence_Limit."
+    severity: "BLOCKING"

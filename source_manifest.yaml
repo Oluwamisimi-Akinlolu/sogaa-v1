@@ -1,0 +1,62 @@
+manifest_version: "1.0.0"
+architecture_id: "SOGAA-v1.0"
+fair_compliance_profile: "NCI-CRDC-FAIR-v1"
+geographic_standard:
+  primary_join_key: "county_fips_5"
+  census_vintage: "2020"
+  optional_extension_key: "census_tract_fips_11"
+  known_crosswalk_exceptions:
+    - state: "CT"
+      note: "Reconcile legacy 8-county FIPS (09001-09015) with 9 Planning Region FIPS (09110-09190) prior to join."
+    - state: "AK"
+      note: "Normalize Valdez-Cordova (02261) split into Chugach (02063) and Copper River (02066)."
+
+datasets:
+  - dataset_id: "nci_seer21_crc_county"
+    provider: "National Cancer Institute (NCI) SEER Program"
+    release_label: "April 22, 2026 Release (SEER 21, 1975-2023)"
+    access_tier: "Public Research Aggregate (SEER*Stat v9.1.1)"
+    redistributable_raw: false
+    download_timestamp_utc: "YYYY-MM-DDTHH:MM:SSZ"
+    temporal_coverage: "2015-2023"
+    structural_discontinuities:
+      - "SEER 21 grouping excludes Massachusetts beginning with the November 2024 submission."
+      - "2020 diagnosis year exhibits COVID-19 screening/diagnosis distortion; exclude from longitudinal CAGR trends."
+      - "2026 Coding & Staging Manual updates: Sex Assigned at Birth naming and YYYYMMDD left-to-right date formatting."
+    suppression_policy:
+      threshold_cases: 16
+      handling_rule: "Distinguish privacy-suppressed cells (<16 cases) from structural nulls and true zeros."
+
+  - dataset_id: "nci_seer_county_attributes"
+    provider: "National Cancer Institute (NCI) SEER Program"
+    release_label: "SEER Time-Dependent County Attributes"
+    access_tier: "Public"
+    redistributable_raw: true
+    download_timestamp_utc: "YYYY-MM-DDTHH:MM:SSZ"
+    key_fields: ["county_fips_5", "diagnosis_year", "median_household_income", "rucc_code"]
+
+  - dataset_id: "cdc_places_county"
+    provider: "Centers for Disease Control and Prevention (CDC)"
+    release_label: "CDC PLACES County Data (2025 Release, swc5-untb)"
+    access_tier: "Public Open Data"
+    redistributable_raw: true
+    download_timestamp_utc: "YYYY-MM-DDTHH:MM:SSZ"
+    data_value_type_locked: "AgeAdjPrv"
+    measures_selected:
+      - "COLON_SCREEN"
+      - "MAMMOUSE"
+      - "ACCESS2"
+      - "FOODINSECU"
+      - "HOUSINSECU"
+      - "LACKTRPT"
+    suppression_policy:
+      min_adult_population: 50
+
+  - dataset_id: "cdc_atsdr_svi_county"
+    provider: "CDC / ATSDR Geospatial Research, Analysis, and Services Program (GRASP)"
+    release_label: "CDC/ATSDR SVI County Release (2022 ACS Database)"
+    access_tier: "Public Open Data"
+    redistributable_raw: true
+    download_timestamp_utc: "YYYY-MM-DDTHH:MM:SSZ"
+    key_fields: ["FIPS", "E_TOTPOP", "RPL_THEME1", "RPL_THEME2", "RPL_THEME3", "RPL_THEME4", "RPL_THEMES"]
+    missing_sentinel_value: -999.0
