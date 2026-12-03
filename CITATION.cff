@@ -1,0 +1,29 @@
+### 2. `CITATION.cff`
+
+```yaml
+cff-version: 1.2.0
+message: "If you use or evaluate this reference architecture, please cite it using the metadata below."
+type: software
+title: "SDOH-Oncology RWD Governance & Access Architecture (SOGAA v1.0)"
+version: "1.0.0"
+date-released: "2027-01-10"
+authors:
+  - family-names: "Oluwamisimi"
+    given-names: "Akinlolu"
+    orcid: "https://orcid.org/0009-0006-9402-2957"
+keywords:
+  - "oncology informatics"
+  - "real-world data governance"
+  - "social determinants of health"
+  - "FDA QCARD"
+  - "NCI SEER"
+  - "FAIR data"
+  - "health equity analytics"
+license: "Apache-2.0"
+repository-code: "https://github.com/<Oluwamisimi-Akinlolu>/sogaa-v1"
+abstract: >-
+  An open, non-proprietary reference specification, machine-readable governance contract,
+  and reproducible Python validation pipeline for integrating NCI SEER 21 county-level
+  oncology surveillance data with CDC PLACES preventive screening and SDOH indicators
+  and CDC/ATSDR Social Vulnerability Index themes under FDA Oncology QCARD-IPC and
+  NCI CRDC FAIR governance principles.
